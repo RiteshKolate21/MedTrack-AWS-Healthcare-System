@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Medical History - MedTrack{% endblock %}
+
+{% block dashboard_content %}
+<div class="animate-fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="mb-1"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Medical History</h3>
+            <p class="text-muted mb-0">Timeline of your consultations and clinical diagnoses</p>
+        </div>
+        <a href="{{ url_for('book_appointment') }}" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-calendar-plus me-1"></i>Book New Session
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Vertical Timeline of Diagnosis Reports -->
+        <div class="col-lg-7">
+            <div class="card card-premium p-4 mb-4">
+                <h5 class="mb-4"><i class="fa-solid fa-file-invoice-dollar text-primary me-2"></i>Clinical Timeline</h5>
+                
+                {% if reports %}
+                    <div class="timeline">
+                        {% for report in reports %}
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="fw-bold text-secondary">{{ report.doctor_name }}</div>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">{{ report.created_at|datetime_format }}</span>
+                                    </div>
+                                    <div class="small text-muted mb-3"><i class="fa-solid fa-stethoscope me-1"></i>Specialty: {{ report.doctor_specialty }}</div>
+                                    
+                                    <div class="mb-3 text-dark">
+                                        <strong>Diagnosis:</strong>
+                                        <div class="mt-1 p-2 bg-light rounded-2 text-dark font-monospace" style="white-space: pre-line; font-size: 0.85rem;">{{ report.diagnosis }}</div>
+                                    </div>
+                                    
+                                    {% if report.prescription %}
+                                        <div class="mb-3">
+                                            <strong>Prescribed Treatments (Rx):</strong>
+                                            <div class="mt-1 p-2 bg-primary-light rounded-2 text-secondary" style="font-size: 0.85rem;">
+                                                <i class="fa-solid fa-prescription-bottle-medical me-1 text-primary"></i> {{ report.prescription }}
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    {% if report.attachment_name %}
+                                        <div class="mt-2 text-end">
+                                            <span class="badge bg-light text-muted border">
+                                                <i class="fa-solid fa-paperclip me-1 text-primary"></i> Attached: {{ report.attachment_name }}
+                                            </span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fa-solid fa-folder-open text-muted fs-1 mb-3"></i>
+                        <h6>No diagnostic reports found</h6>
+                        <p class="text-muted small mb-0">Your diagnosed charts will populate here after clinical consultations.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Side: Complete List of Consultations -->
+        <div class="col-lg-5">
+            <div class="card card-premium p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-history text-primary me-2"></i>Consultation Log</h5>
+                <p class="text-muted small mb-3">A record of all booked appointments and their execution status.</p>
+                
+                {% if appointments %}
+                    <div class="list-group list-group-flush">
+                        {% for appt in appointments %}
+                            <div class="list-group-item px-0 py-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <h6 class="mb-0 fw-bold text-secondary">{{ appt.doctor_name }}</h6>
+                                    
+                                    {% if appt.status == 'Completed' %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Completed</span>
+                                    {% elif appt.status == 'Cancelled' %}
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Cancelled</span>
+                                    {% else %}
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Scheduled</span>
+                                    {% endif %}
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center small text-muted">
+                                    <span>{{ appt.date|date_format }} at {{ appt.time|time_format }}</span>
+                                    <span class="text-muted-50" style="font-size: 0.75rem;">ID: {{ appt.id }}</span>
+                                </div>
+                                {% if appt.symptoms %}
+                                    <div class="mt-2 text-muted small bg-light p-2 rounded">
+                                        <strong>Reported symptoms:</strong> {{ appt.symptoms }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted small mb-0">No consultations logged yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

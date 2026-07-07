@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}About MedTrack - Cloud Health Platform{% endblock %}
+
+{% block content %}
+<section class="bg-secondary text-white py-5 animate-fade-in">
+    <div class="container px-4 text-center">
+        <h1 class="text-white mb-2">About MedTrack</h1>
+        <p class="mb-0 text-white-50">A secure healthcare experience for patients, doctors, and clinic teams</p>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container px-4">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h3>Built for everyday care operations</h3>
+                <p class="text-muted">
+                    MedTrack brings appointments, diagnosis records, and medical history into one streamlined portal so patients and doctors can move quickly without clutter.
+                </p>
+                <h5 class="mt-4"><i class="fa-solid fa-check text-primary me-2"></i>Core capabilities:</h5>
+                <ul class="list-unstyled text-muted ps-2 mt-2">
+                    <li class="mb-2"><i class="fa-solid fa-calendar-check me-2 text-primary"></i>Appointment booking and management</li>
+                    <li class="mb-2"><i class="fa-solid fa-file-medical me-2 text-primary"></i>Clinical notes and diagnosis uploads</li>
+                    <li class="mb-2"><i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Medical history and reports</li>
+                    <li class="mb-2"><i class="fa-solid fa-shield-halved me-2 text-primary"></i>Role-based patient and doctor access</li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card card-premium p-4 border-primary">
+                    <h4 class="text-primary mb-3"><i class="fa-solid fa-heart-pulse me-2"></i>What the platform does</h4>
+                    <p class="small text-muted mb-3">
+                        The experience is designed around clarity, speed, and trust so the product feels polished in a clinic setting.
+                    </p>
+
+                    <div class="row g-3 small">
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="fw-bold mb-1 text-secondary"><i class="fa-solid fa-user-doctor me-1 text-primary"></i>Doctor portal</h6>
+                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Manage schedules and complete consultation notes quickly.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="fw-bold mb-1 text-secondary"><i class="fa-solid fa-file-medical me-1 text-primary"></i>Report capture</h6>
+                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Attach diagnosis records and supporting documents.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="fw-bold mb-1 text-secondary"><i class="fa-solid fa-shield-halved me-1 text-primary"></i>Secure access</h6>
+                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Separate flows for patients and doctors.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="fw-bold mb-1 text-secondary"><i class="fa-solid fa-users me-1 text-primary"></i>Patient records</h6>
+                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Keep clinical history organized in one account.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

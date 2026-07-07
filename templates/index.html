@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}MedTrack - Cloud Enabled Healthcare Management System{% endblock %}
+
+{% block content %}
+<section class="hero-section animate-fade-in">
+    <div class="container px-4 position-relative">
+        <div class="hero-shell p-4 p-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <span class="step-pill mb-4"><i class="fa-solid fa-shield-heart"></i> Trusted Care Coordination</span>
+                    <h1 class="hero-title">A modern health portal for patients and clinicians.</h1>
+                    <p class="hero-subtitle mb-4">
+                        MedTrack unifies registration, appointments, diagnosis uploads, and medical history in one polished workspace built for fast daily use.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        {% if session_user_id %}
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg fw-semibold">
+                                <i class="fa-solid fa-gauge me-2 text-primary"></i>Go to Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg fw-semibold">
+                                <i class="fa-solid fa-user-plus me-2 text-primary"></i>Create Account
+                            </a>
+                            <a href="{{ url_for('login', role='patient') }}" class="btn btn-outline-light btn-lg fw-semibold">
+                                <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="hero-metrics">
+                        <span class="metric-pill"><i class="fa-solid fa-calendar-check"></i> Book visits</span>
+                        <span class="metric-pill"><i class="fa-solid fa-file-medical"></i> Track reports</span>
+                        <span class="metric-pill"><i class="fa-solid fa-user-doctor"></i> Doctor portal</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-panel p-3 p-md-4">
+                        <div class="row g-3 align-items-stretch">
+                            <div class="col-12">
+                                <img src="{{ url_for('static', filename='images/medical_team_hero.png') }}" alt="Medical team" class="img-fluid rounded-4 shadow-soft" style="min-height: 290px; object-fit: cover; width: 100%;">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="surface-card p-3 h-100">
+                                    <div class="feature-icon mb-3"><i class="fa-solid fa-calendar-plus"></i></div>
+                                    <h5 class="mb-2">Fast scheduling</h5>
+                                    <p class="text-muted small mb-0">Book consultations with a clean, guided flow.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="surface-card p-3 h-100">
+                                    <div class="feature-icon mb-3"><i class="fa-solid fa-clipboard-list"></i></div>
+                                    <h5 class="mb-2">Clinical records</h5>
+                                    <p class="text-muted small mb-0">Keep diagnoses and prescriptions in one place.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container px-4">
+        <div class="text-center mb-5">
+            <span class="badge-soft mb-3">Core modules</span>
+            <h2 class="section-title mb-3">Everything your clinic workflow needs.</h2>
+            <p class="section-copy mx-auto" style="max-width: 780px;">A cleaner workflow for reception, physicians, and patients, with visually distinct surfaces that feel more like a premium healthcare product than a generic admin dashboard.</p>
+        </div>
+        <div class="row g-4 feature-grid">
+            <div class="col-md-4">
+                <div class="feature-tile">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-calendar-check fs-4"></i></div>
+                    <h4>Smart scheduling</h4>
+                    <p class="text-muted mb-0">Patients can browse doctors, choose a slot, and book in a few clicks. Doctors track consultations with a clear queue.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-tile">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-clipboard-list fs-4"></i></div>
+                    <h4>Medical dossier</h4>
+                    <p class="text-muted mb-0">Keep a complete record of symptoms, diagnosis notes, prescriptions, and appointment history in one secure account.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-tile">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-cloud-arrow-up fs-4"></i></div>
+                    <h4>Diagnostic uploads</h4>
+                    <p class="text-muted mb-0">Doctors can document outcomes, attach reports, and complete a consultation with a polished, guided interface.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>{% endblock %}

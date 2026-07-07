@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Book Consultation - MedTrack{% endblock %}
+
+{% block dashboard_content %}
+<div class="container-fluid px-0 animate-fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <div class="card card-premium layout-card border-0 overflow-hidden">
+                <div class="page-card-hero p-4 p-md-5 border-0">
+                    <span class="step-pill mb-3"><i class="fa-solid fa-calendar-plus"></i> Appointment booking</span>
+                    <h3 class="text-white mb-2">Schedule your consultation.</h3>
+                    <p class="text-white-50 mb-0">Choose a specialist, pick a slot, and describe the reason for your visit.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form action="{{ url_for('book_appointment') }}" method="POST">
+                        <div class="form-floating mb-3">
+                            <select class="form-select" id="doctor_id" name="doctor_id" required>
+                                <option value="" disabled {% if not prefilled_doc_id %}selected{% endif %}>Choose a physician...</option>
+                                {% for doc in doctors %}
+                                    <option value="{{ doc.id }}" {% if prefilled_doc_id == doc.id or (form_data and form_data.doctor_id == doc.id) %}selected{% endif %}>
+                                        {{ doc.name }} ({{ doc.specialty }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <label for="doctor_id"><i class="fa-solid fa-user-doctor me-2 text-muted"></i>Select Doctor</label>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="date" name="date"
+                                           value="{{ form_data.date if form_data else '' }}" required>
+                                    <label for="date"><i class="fa-solid fa-calendar-day me-2 text-muted"></i>Appointment Date</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <select class="form-select" id="time" name="time" required>
+                                        <option value="" disabled {% if not form_data or not form_data.time %}selected{% endif %}>Select Time Slot...</option>
+                                        <option value="09:00" {% if form_data and form_data.time == '09:00' %}selected{% endif %}>09:00 AM</option>
+                                        <option value="10:00" {% if form_data and form_data.time == '10:00' %}selected{% endif %}>10:00 AM</option>
+                                        <option value="11:00" {% if form_data and form_data.time == '11:00' %}selected{% endif %}>11:00 AM</option>
+                                        <option value="14:00" {% if form_data and form_data.time == '14:00' %}selected{% endif %}>02:00 PM</option>
+                                        <option value="15:00" {% if form_data and form_data.time == '15:00' %}selected{% endif %}>03:00 PM</option>
+                                        <option value="16:00" {% if form_data and form_data.time == '16:00' %}selected{% endif %}>04:00 PM</option>
+                                    </select>
+                                    <label for="time"><i class="fa-solid fa-clock me-2 text-muted"></i>Preferred Time</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label for="symptoms" class="form-label fw-semibold text-secondary mb-2">Describe symptoms or reason for the visit</label>
+                            <textarea class="form-control text-dark" id="symptoms" name="symptoms" rows="5"
+                                      placeholder="Describe your current symptoms, duration, or specific reasons for booking this appointment..." required>{{ form_data.symptoms if form_data else '' }}</textarea>
+                        </div>
+
+                        <div class="d-flex gap-3 flex-column flex-md-row">
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary w-100 py-3">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-primary w-100 py-3 fw-semibold">
+                                <i class="fa-solid fa-check me-1"></i> Book Appointment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Ensure booking date cannot be set in the past on client side
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    });
+</script>
+{% endblock %}

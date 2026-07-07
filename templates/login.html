@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - MedTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in-up">
+    <div class="row justify-content-center align-items-center g-4">
+        <div class="col-lg-5">
+            <div class="hero-panel p-4 p-md-5 page-card-hero">
+                <span class="step-pill mb-4"><i class="fa-solid fa-door-open"></i> Secure access</span>
+                <h2 class="text-white mb-3">Sign in to your care workspace.</h2>
+                <p class="text-white-50 mb-4">Switch between patient and doctor portals with a focused, clutter-free login surface.</p>
+                <div class="layout-grid layout-grid-2">
+                    <div class="surface-card p-3">
+                        <div class="feature-icon mb-3"><i class="fa-solid fa-user-injured"></i></div>
+                        <h6 class="mb-1">Patient portal</h6>
+                        <small class="text-muted">Appointments, history, and reports.</small>
+                    </div>
+                    <div class="surface-card p-3">
+                        <div class="feature-icon mb-3"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h6 class="mb-1">Doctor portal</h6>
+                        <small class="text-muted">Queue management and diagnosis uploads.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card card-premium layout-card border-0 overflow-hidden">
+                <div class="card-header page-card-hero p-4 p-md-5 border-0">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div>
+                            <span class="badge-soft mb-3" style="background: rgba(255,255,255,0.12); color: #fff;">MedTrack access</span>
+                            <h3 class="text-white mb-1">Welcome back</h3>
+                            <p class="text-white-50 mb-0">Select the portal that matches your role.</p>
+                        </div>
+                        <i class="fa-solid fa-heart-pulse text-white-50 fs-1"></i>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <ul class="nav nav-pills nav-fill mb-4 p-1 bg-light rounded-pill" id="loginTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill {% if selected_role == 'patient' %}active{% endif %}"
+                                    id="patient-tab" data-bs-toggle="pill" data-bs-target="#patient-login"
+                                    type="button" role="tab" aria-controls="patient-login"
+                                    aria-selected="{% if selected_role == 'patient' %}true{% else %}false{% endif %}">
+                                <i class="fa-solid fa-user-injured me-2"></i>Patient
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill {% if selected_role == 'doctor' %}active{% endif %}"
+                                    id="doctor-tab" data-bs-toggle="pill" data-bs-target="#doctor-login"
+                                    type="button" role="tab" aria-controls="doctor-login"
+                                    aria-selected="{% if selected_role == 'doctor' %}true{% else %}false{% endif %}">
+                                <i class="fa-solid fa-user-md me-2"></i>Doctor
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="loginTabContent">
+                        <div class="tab-pane fade {% if selected_role == 'patient' %}show active{% endif %}"
+                             id="patient-login" role="tabpanel" aria-labelledby="patient-tab">
+                            <form action="{{ url_for('login') }}" method="POST">
+                                <input type="hidden" name="role" value="patient">
+
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="patientEmail" name="email" placeholder="name@example.com" required>
+                                    <label for="patientEmail"><i class="fa-solid fa-envelope me-2 text-muted"></i>Email address</label>
+                                </div>
+                                <div class="form-floating mb-4">
+                                    <input type="password" class="form-control" id="patientPassword" name="password" placeholder="Password" required>
+                                    <label for="patientPassword"><i class="fa-solid fa-lock me-2 text-muted"></i>Password</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 py-3 mb-3 fw-semibold">
+                                    <i class="fa-solid fa-right-to-bracket me-2"></i>Patient Log In
+                                </button>
+
+                                <div class="text-center">
+                                    <span class="text-muted small">Need a patient account? </span>
+                                    <a href="{{ url_for('register') }}" class="small fw-bold">Register now</a>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade {% if selected_role == 'doctor' %}show active{% endif %}"
+                             id="doctor-login" role="tabpanel" aria-labelledby="doctor-tab">
+                            <div class="alert alert-info py-2 mb-3 small">
+                                <i class="fa-solid fa-circle-info me-1"></i> Seed credentials: <strong>doctor.smith@medtrack.com</strong> / <strong>DoctorPass123!</strong>
+                            </div>
+                            <form action="{{ url_for('login') }}" method="POST">
+                                <input type="hidden" name="role" value="doctor">
+
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="doctorEmail" name="email" placeholder="name@example.com" required>
+                                    <label for="doctorEmail"><i class="fa-solid fa-envelope me-2 text-muted"></i>Doctor Email</label>
+                                </div>
+                                <div class="form-floating mb-4">
+                                    <input type="password" class="form-control" id="doctorPassword" name="password" placeholder="Password" required>
+                                    <label for="doctorPassword"><i class="fa-solid fa-lock me-2 text-muted"></i>Password</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-secondary w-100 py-3 mb-3 fw-semibold">
+                                    <i class="fa-solid fa-user-doctor me-2"></i>Doctor Log In
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

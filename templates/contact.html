@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Support - MedTrack{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-primary text-white py-5 animate-fade-in">
+    <div class="container px-4 text-center">
+        <h1 class="text-white mb-2">Contact Support</h1>
+        <p class="mb-0 text-white-50">Reach out to our technical support team for help or inquiries</p>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<div class="container py-5 animate-fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-premium shadow-premium border-0">
+                <div class="card-body p-4 p-md-5">
+                    <div class="row g-4">
+                        <!-- Contact Info Col -->
+                        <div class="col-md-5 border-end pe-md-4">
+                            <h4 class="mb-3 text-secondary">Contact Info</h4>
+                            <p class="text-muted small">For account management, custom access requests, or cloud operations feedback.</p>
+                            
+                            <ul class="list-unstyled text-muted mt-4 small">
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fa-solid fa-map-marker-alt text-primary fs-5 me-3"></i>
+                                    <span>AWS Medical Dev Headquarters, Seattle WA</span>
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fa-solid fa-phone text-primary fs-5 me-3"></i>
+                                    <span>+1 (555) 019-9234</span>
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fa-solid fa-envelope text-primary fs-5 me-3"></i>
+                                    <span>support@medtrack.com</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Contact Form Col -->
+                        <div class="col-md-7 ps-md-4">
+                            <h4 class="mb-3 text-secondary">Send a Message</h4>
+                            <form action="{{ url_for('contact') }}" method="POST">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="name" name="name" 
+                                           placeholder="Your Name" value="{{ form_data.name if form_data else '' }}" required>
+                                    <label for="name">Your Name</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           placeholder="name@example.com" value="{{ form_data.email if form_data else '' }}" required>
+                                    <label for="email">Email address</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="subject" name="subject" 
+                                           placeholder="Subject" value="{{ form_data.subject if form_data else '' }}" required>
+                                    <label for="subject">Subject</label>
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label for="message" class="form-label fw-semibold text-secondary small mb-2">Message Details</label>
+                                    <textarea class="form-control text-dark" id="message" name="message" rows="5" 
+                                              placeholder="Write your query or feedback here..." required>{{ form_data.message if form_data else '' }}</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-2">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Send Support Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

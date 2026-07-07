@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Create Patient Account - MedTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in-up">
+    <div class="row justify-content-center align-items-stretch g-4">
+        <div class="col-lg-4">
+            <div class="hero-panel p-4 p-md-5 page-card-hero h-100">
+                <span class="step-pill mb-4"><i class="fa-solid fa-user-plus"></i> New patient</span>
+                <h2 class="text-white mb-3">Create a secure patient account.</h2>
+                <p class="text-white-50 mb-4">Register once to book visits, review consultation history, and view medical reports from a single dashboard.</p>
+                <div class="layout-grid">
+                    <div class="surface-card p-3">
+                        <h6 class="mb-2">Protected profile</h6>
+                        <small class="text-muted">Encrypted password handling and validation.</small>
+                    </div>
+                    <div class="surface-card p-3">
+                        <h6 class="mb-2">Immediate access</h6>
+                        <small class="text-muted">Finish registration and start booking right away.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card card-premium layout-card border-0 overflow-hidden">
+                <div class="card-header page-card-hero p-4 p-md-5 border-0">
+                    <span class="badge-soft mb-3" style="background: rgba(255,255,255,0.12); color: #fff;">Patient registration</span>
+                    <h3 class="text-white mb-1">Start your MedTrack account</h3>
+                    <p class="text-white-50 mb-0">Create a patient profile with the details your clinic needs.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           placeholder="John Doe" value="{{ form_data.name if form_data else '' }}" required>
+                                    <label for="name"><i class="fa-solid fa-user me-2 text-muted"></i>Full Name</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" name="email"
+                                           placeholder="name@example.com" value="{{ form_data.email if form_data else '' }}" required>
+                                    <label for="email"><i class="fa-solid fa-envelope me-2 text-muted"></i>Email Address</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           placeholder="555-0199" value="{{ form_data.phone if form_data else '' }}" required>
+                                    <label for="phone"><i class="fa-solid fa-phone me-2 text-muted"></i>Phone Number</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="dob" name="dob"
+                                           value="{{ form_data.dob if form_data else '' }}" required>
+                                    <label for="dob"><i class="fa-solid fa-calendar me-2 text-muted"></i>Date of Birth</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="" disabled {% if not form_data or not form_data.gender %}selected{% endif %}>Choose...</option>
+                                        <option value="Male" {% if form_data and form_data.gender == 'Male' %}selected{% endif %}>Male</option>
+                                        <option value="Female" {% if form_data and form_data.gender == 'Female' %}selected{% endif %}>Female</option>
+                                        <option value="Other" {% if form_data and form_data.gender == 'Other' %}selected{% endif %}>Other</option>
+                                    </select>
+                                    <label for="gender"><i class="fa-solid fa-venus-mars me-2 text-muted"></i>Gender</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                                    <label for="password"><i class="fa-solid fa-lock me-2 text-muted"></i>Password</label>
+                                </div>
+                                <div class="progress mt-2" style="height: 6px;">
+                                    <div id="password-strength-meter" class="progress-bar bg-danger" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                                <small id="password-strength-text" class="text-muted" style="font-size: 0.75rem;">Password Strength: Weak</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                                    <label for="confirm_password"><i class="fa-solid fa-circle-check me-2 text-muted"></i>Confirm Password</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light text-muted p-3 mb-4 border-0" style="font-size: 0.82rem; background: rgba(15,122,229,0.06);">
+                            <h6 class="alert-heading fw-bold mb-2" style="font-size: 0.88rem; color: var(--secondary);">Security requirements</h6>
+                            <ul class="mb-0 ps-3">
+                                <li>At least 8 characters long</li>
+                                <li>One uppercase and one lowercase letter</li>
+                                <li>One numeric digit and one special character</li>
+                            </ul>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 mb-3 fw-semibold">
+                            <i class="fa-solid fa-user-plus me-2"></i>Complete Registration
+                        </button>
+
+                        <div class="text-center">
+                            <span class="text-muted small">Already have an account? </span>
+                            <a href="{{ url_for('login') }}" class="small fw-bold">Sign in</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

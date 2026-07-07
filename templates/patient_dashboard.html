@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Portal - MedTrack{% endblock %}
+
+{% block dashboard_content %}
+<div class="animate-fade-in">
+    <!-- User Profile Header Banner -->
+    <div class="user-profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>Welcome, {{ patient.name }}!</h2>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                    <span class="badge badge-role">Patient</span>
+                    <span class="text-white-50"><i class="fa-solid fa-envelope me-1"></i> {{ patient.email }}</span>
+                    <span class="text-white-50"><i class="fa-solid fa-phone me-1"></i> {{ patient.phone }}</span>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">
+                    <i class="fa-solid fa-calendar-plus me-2"></i>Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Metrics Grid -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-calendar-check text-primary"></i></div>
+                <div class="stat-label">Upcoming Appointments</div>
+                <div class="stat-value">{{ upcoming_appointments|length }}</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-file-invoice-dollar text-primary"></i></div>
+                <div class="stat-label">Medical Records</div>
+                <div class="stat-value">{{ reports|length }}</div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-heartpulse text-primary"></i></div>
+                <div class="stat-label">Last Consultation</div>
+                <div class="stat-value">
+                    {% if reports %}
+                        {{ reports[0].appointment_date|date_format }}
+                    {% else %}
+                        No Records
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Upcoming Appointments list -->
+        <div class="col-lg-8">
+            <div class="card card-premium mb-4">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fa-solid fa-calendar-alt text-primary me-2"></i>Upcoming Consultations</h5>
+                    <span class="badge bg-primary-light text-primary rounded-pill">{{ upcoming_appointments|length }} Active</span>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    {% if upcoming_appointments %}
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor</th>
+                                        <th>Specialty</th>
+                                        <th>Date & Time</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appt in upcoming_appointments %}
+                                        <tr>
+                                            <td>
+                                                <div class="fw-bold text-secondary">{{ appt.doctor_name }}</div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-light text-secondary border">{{ appt.doctor_specialty }}</span>
+                                            </td>
+                                            <td>
+                                                <div class="small fw-semibold">{{ appt.date|date_format }}</div>
+                                                <div class="text-muted small">{{ appt.time|time_format }}</div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary-light text-primary">{{ appt.status }}</span>
+                                            </td>
+                                            <td class="text-end">
+                                                <form action="{{ url_for('cancel_appointment', appointment_id=appt.id) }}" method="POST" class="d-inline">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm btn-cancel-appt">
+                                                        <i class="fa-solid fa-times me-1"></i> Cancel
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-3 text-muted"><i class="fa-solid fa-calendar-minus fs-1"></i></div>
+                            <h6>No upcoming consultations scheduled</h6>
+                            <p class="text-muted small mb-3">Keep your health monitored by scheduling checkups regularly.</p>
+                            <a href="{{ url_for('book_appointment') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="fa-solid fa-calendar-plus me-1"></i>Schedule Now
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Recent Reports Summary -->
+            <div class="card card-premium">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fa-solid fa-file-medical text-primary me-2"></i>Recent Medical Findings</h5>
+                    <a href="{{ url_for('view_reports') }}" class="small text-decoration-none">View All Reports <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    {% if reports %}
+                        <div class="row g-3">
+                            {% for report in reports[:2] %}
+                                <div class="col-12">
+                                    <div class="p-3 border rounded-3 bg-light-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">{{ report.doctor_name }}</h6>
+                                                <small class="text-muted">{{ report.doctor_specialty }}</small>
+                                            </div>
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">{{ report.created_at|datetime_format }}</span>
+                                        </div>
+                                        <p class="small mb-2 text-dark"><strong>Diagnosis:</strong> {{ report.diagnosis }}</p>
+                                        {% if report.prescription %}
+                                            <div class="bg-light p-2 rounded-2 text-secondary mb-0 small">
+                                                <i class="fa-solid fa-prescription-bottle-medical me-1 text-primary"></i> <strong>Rx:</strong> {{ report.prescription }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <div class="mb-2 text-muted"><i class="fa-solid fa-folder-open fs-2"></i></div>
+                            <p class="text-muted small mb-0">No clinical reports or diagnosis available yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar Quick info cards -->
+        <div class="col-lg-4">
+            <div class="card card-premium mb-4 bg-primary text-white border-0">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3 text-white-50"><i class="fa-solid fa-shield-halved fs-1 text-white"></i></div>
+                    <h5 class="text-white">Emergency Hotline</h5>
+                    <p class="small opacity-75 mb-3">If you are experiencing a life-threatening medical emergency, call emergency services immediately.</p>
+                    <a href="tel:911" class="btn btn-light text-primary w-100 fw-bold"><i class="fa-solid fa-phone me-2"></i>Call 911 / Support</a>
+                </div>
+            </div>
+            
+            <div class="card card-premium">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                    <h5 class="mb-0"><i class="fa-solid fa-id-card text-primary me-2"></i>Patient Summary</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span class="text-muted">Date of Birth:</span>
+                            <span class="fw-semibold">{{ patient.dob }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span class="text-muted">Gender:</span>
+                            <span class="fw-semibold">{{ patient.gender }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span class="text-muted">Medical ID:</span>
+                            <span class="fw-semibold text-primary">{{ patient.id }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

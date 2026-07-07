@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Redirecting... - MedTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="spinner-border text-primary my-4" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <h3>Redirecting to your portal...</h3>
+    <p class="text-muted">If you are not redirected automatically, please choose your portal below:</p>
+    <div class="d-flex justify-content-center gap-3 mt-3">
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-primary">Go to Patient Portal</a>
+        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Go to Doctor Portal</a>
+    </div>
+</div>
+
+<script>
+    // Automated client-side redirection fallback
+    window.location.href = "{{ url_for('dashboard') }}";
+</script>
+{% endblock %}

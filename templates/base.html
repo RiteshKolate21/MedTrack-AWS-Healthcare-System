@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MedTrack - Healthcare Management{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3063/3063176.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                <i class="fa-solid fa-heart-pulse text-primary fs-3 me-2"></i>
+                <span class="brand-font fs-4">Med<span class="text-primary">Track</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    {% if session_user_id %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="fa-solid fa-gauge me-1"></i> Dashboard
+                        </a>
+                        <div class="dropdown me-2">
+                            <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-circle-user text-primary fs-5 me-1"></i>
+                                <span>{{ session_name }}</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2" aria-labelledby="userMenuButton">
+                                <li>
+                                    <div class="dropdown-header">Logged in as <span class="text-primary text-capitalize fw-bold">{{ session_role }}</span></div>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url_for('dashboard') }}"><i class="fa-solid fa-home me-2 text-muted"></i>Portal Home</a></li>
+                                <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('login', role='patient') }}" class="btn btn-outline-primary btn-sm me-2">Sign In</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Create Account</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper page-surface">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container mt-3 px-4">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                            <i class="fa-solid {% if category == 'success' %}fa-circle-check{% elif category == 'danger' %}fa-circle-exclamation{% else %}fa-circle-info{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if session_user_id and (request.path.startswith('/dashboard') or request.path.startswith('/appointment') or request.path.startswith('/medical-history') or request.path.startswith('/reports') or request.path.startswith('/diagnosis')) %}
+            <div class="dashboard-container">
+                <aside class="sidebar-custom d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="sidebar-header d-flex align-items-center">
+                            <div class="avatar bg-primary text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <i class="fa-solid {% if session_role == 'doctor' %}fa-user-md{% else %}fa-user-injured{% endif %} fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-white">{{ session_name }}</h6>
+                                <small class="text-white-50 text-capitalize">{{ session_role }} Portal</small>
+                            </div>
+                        </div>
+                        <ul class="nav flex-column mt-3">
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.path == '/dashboard' or request.path == '/dashboard/patient' or request.path == '/dashboard/doctor' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+                                    <i class="fa-solid fa-chart-pie"></i> Overview
+                                </a>
+                            </li>
+                            {% if session_role == 'patient' %}
+                                <li class="nav-item">
+                                    <a class="nav-link {% if request.path == '/appointment/book' %}active{% endif %}" href="{{ url_for('book_appointment') }}">
+                                        <i class="fa-solid fa-calendar-plus"></i> Book Appointment
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {% if request.path == '/medical-history' %}active{% endif %}" href="{{ url_for('medical_history') }}">
+                                        <i class="fa-solid fa-clock-rotate-left"></i> Medical History
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {% if request.path == '/reports' %}active{% endif %}" href="{{ url_for('view_reports') }}">
+                                        <i class="fa-solid fa-file-medical-alt"></i> View Reports
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="p-3 border-top border-secondary">
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm w-100">
+                            <i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out
+                        </a>
+                    </div>
+                </aside>
+                <main class="main-content">
+                    {% block dashboard_content %}{% endblock %}
+                </main>
+            </div>
+        {% else %}
+            <main class="py-0">
+                {% block content %}{% endblock %}
+            </main>
+        {% endif %}
+    </div>
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a class="d-flex align-items-center mb-3 text-white" href="{{ url_for('index') }}">
+                        <i class="fa-solid fa-heart-pulse text-primary fs-3 me-2"></i>
+                        <span class="brand-font fs-4 text-white">MedTrack</span>
+                    </a>
+                    <p class="small text-white-50">A secure healthcare workspace for patients and doctors, designed for appointments, clinical notes, and medical history tracking.</p>
+                </div>
+                <div class="col-6 col-lg-2 offset-lg-2 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{{ url_for('index') }}">Home</a></li>
+                        <li class="mb-2"><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li class="mb-2"><a href="{{ url_for('contact') }}">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+                    <h5>Portals</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{{ url_for('login', role='patient') }}">Patient Login</a></li>
+                        <li class="mb-2"><a href="{{ url_for('login', role='doctor') }}">Doctor Login</a></li>
+                        <li class="mb-2"><a href="{{ url_for('register') }}">Create Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Platform</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge bg-primary text-white">Secure access</span></li>
+                        <li class="mb-2 text-white-50 small">Built for modern clinic workflows</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center text-white-50 small">
+                <div>&copy; 2026 MedTrack Inc. All rights reserved.</div>
+                <div class="mt-2 mt-sm-0">
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
